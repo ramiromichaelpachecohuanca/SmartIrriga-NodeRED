@@ -1,0 +1,941 @@
+[
+  {
+    "id": "mqtt_broker_smartirriga",
+    "type": "mqtt-broker",
+    "name": "Broker MQTT SmartIrriga",
+    "broker": "localhost",
+    "port": "1883",
+    "clientid": "node_red_smartirriga",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "flow_entrada",
+    "type": "tab",
+    "label": "SmartIrriga - 01 Entrada",
+    "disabled": false,
+    "info": "Entrada MQTT/simulada y normalización con Change JSONata."
+  },
+  {
+    "id": "flow_dash",
+    "type": "tab",
+    "label": "SmartIrriga - 02 Dashboard",
+    "disabled": false,
+    "info": "Ventana Dashboard principal."
+  },
+  {
+    "id": "flow_plantas",
+    "type": "tab",
+    "label": "SmartIrriga - 03 Plantas",
+    "disabled": false,
+    "info": "Ventana de plantas."
+  },
+  {
+    "id": "flow_riego",
+    "type": "tab",
+    "label": "SmartIrriga - 04 Riego",
+    "disabled": false,
+    "info": "Control de riego."
+  },
+  {
+    "id": "flow_sensores",
+    "type": "tab",
+    "label": "SmartIrriga - 05 Sensores",
+    "disabled": false,
+    "info": "Sensores IoT."
+  },
+  {
+    "id": "flow_alertas",
+    "type": "tab",
+    "label": "SmartIrriga - 06 Alertas",
+    "disabled": false,
+    "info": "Alertas visuales."
+  },
+  {
+    "id": "flow_historial",
+    "type": "tab",
+    "label": "SmartIrriga - 07 Historial",
+    "disabled": false,
+    "info": "Historial y gráficos."
+  },
+  {
+    "id": "ui_tab_dashboard",
+    "type": "ui_tab",
+    "name": "Dashboard",
+    "icon": "dashboard",
+    "order": 1,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_tab_plantas",
+    "type": "ui_tab",
+    "name": "Plantas",
+    "icon": "local_florist",
+    "order": 2,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_tab_riego",
+    "type": "ui_tab",
+    "name": "Riego",
+    "icon": "opacity",
+    "order": 3,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_tab_sensores",
+    "type": "ui_tab",
+    "name": "Sensores",
+    "icon": "settings_input_component",
+    "order": 4,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_tab_alertas",
+    "type": "ui_tab",
+    "name": "Alertas",
+    "icon": "notifications",
+    "order": 5,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_tab_historial",
+    "type": "ui_tab",
+    "name": "Historial",
+    "icon": "show_chart",
+    "order": 6,
+    "disabled": false,
+    "hidden": false
+  },
+  {
+    "id": "ui_group_dashboard",
+    "type": "ui_group",
+    "name": "Dashboard general",
+    "tab": "ui_tab_dashboard",
+    "order": 1,
+    "disp": false,
+    "width": "24",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ui_group_plantas",
+    "type": "ui_group",
+    "name": "Plantas monitoreadas",
+    "tab": "ui_tab_plantas",
+    "order": 1,
+    "disp": false,
+    "width": "24",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ui_group_riego",
+    "type": "ui_group",
+    "name": "Control de riego",
+    "tab": "ui_tab_riego",
+    "order": 1,
+    "disp": false,
+    "width": "24",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ui_group_sensores",
+    "type": "ui_group",
+    "name": "Sensores IoT",
+    "tab": "ui_tab_sensores",
+    "order": 1,
+    "disp": false,
+    "width": "24",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ui_group_alertas",
+    "type": "ui_group",
+    "name": "Alertas de riego",
+    "tab": "ui_tab_alertas",
+    "order": 1,
+    "disp": false,
+    "width": "24",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ui_group_historial",
+    "type": "ui_group",
+    "name": "Historial resumen",
+    "tab": "ui_tab_historial",
+    "order": 1,
+    "disp": false,
+    "width": "24",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ui_group_hist_hum",
+    "type": "ui_group",
+    "name": "Gráfica humedad",
+    "tab": "ui_tab_historial",
+    "order": 2,
+    "disp": false,
+    "width": "24",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "ui_group_hist_agua",
+    "type": "ui_group",
+    "name": "Gráfica agua",
+    "tab": "ui_tab_historial",
+    "order": 3,
+    "disp": false,
+    "width": "24",
+    "collapse": false,
+    "className": ""
+  },
+  {
+    "id": "inj_normal",
+    "type": "inject",
+    "z": "flow_entrada",
+    "name": "Simulación normal cada 6 s",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "6",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "1",
+    "topic": "smartirriga/data",
+    "payload": "{\"humedad\":68,\"nivelAgua\":82,\"temperatura\":24,\"planta\":\"Albahaca\",\"maceta\":\"Maceta 1\"}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 100,
+    "wires": [
+      [
+        "chg_normalizar"
+      ]
+    ]
+  },
+  {
+    "id": "inj_atencion",
+    "type": "inject",
+    "z": "flow_entrada",
+    "name": "Simular atención",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "",
+    "topic": "smartirriga/data",
+    "payload": "{\"humedad\":42,\"nivelAgua\":62,\"temperatura\":25,\"planta\":\"Albahaca\",\"maceta\":\"Maceta 1\"}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 160,
+    "wires": [
+      [
+        "chg_normalizar"
+      ]
+    ]
+  },
+  {
+    "id": "inj_critico",
+    "type": "inject",
+    "z": "flow_entrada",
+    "name": "Simular humedad crítica",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "",
+    "topic": "smartirriga/data",
+    "payload": "{\"humedad\":24,\"nivelAgua\":56,\"temperatura\":26,\"planta\":\"Albahaca\",\"maceta\":\"Maceta 1\"}",
+    "payloadType": "json",
+    "x": 180,
+    "y": 220,
+    "wires": [
+      [
+        "chg_normalizar"
+      ]
+    ]
+  },
+  {
+    "id": "inj_deposito",
+    "type": "inject",
+    "z": "flow_entrada",
+    "name": "Simular depósito bajo",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": "",
+    "topic": "smartirriga/data",
+    "payload": "{\"humedad\":47,\"nivelAgua\":14,\"temperatura\":27,\"planta\":\"Albahaca\",\"maceta\":\"Maceta 1\"}",
+    "payloadType": "json",
+    "x": 170,
+    "y": 280,
+    "wires": [
+      [
+        "chg_normalizar"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_in_raw",
+    "type": "mqtt in",
+    "z": "flow_entrada",
+    "name": "MQTT IN - smartirriga/data",
+    "topic": "smartirriga/data",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "mqtt_broker_smartirriga",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 180,
+    "y": 360,
+    "wires": [
+      [
+        "chg_normalizar"
+      ]
+    ]
+  },
+  {
+    "id": "chg_normalizar",
+    "type": "change",
+    "z": "flow_entrada",
+    "name": "CHANGE - Normalizar datos y calcular estado",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "(\n  $h := payload.humedad != null ? $number(payload.humedad) : 68;\n  $a := payload.nivelAgua != null ? $number(payload.nivelAgua) : 82;\n  $t := payload.temperatura != null ? $number(payload.temperatura) : 24;\n  $estado := $a < 20 ? \"Depósito bajo\" : ($h < 30 ? \"Crítico\" : ($h < 50 ? \"Atención\" : \"Saludable\"));\n  $humStatus := $h < 30 ? \"Crítico\" : ($h < 50 ? \"Atención\" : ($h < 70 ? \"Bueno\" : \"Óptimo\"));\n  $aguaStatus := $a < 20 ? \"Crítico\" : ($a < 40 ? \"Bajo\" : ($a < 70 ? \"Medio\" : \"Bueno\"));\n  $color := $a < 20 or $h < 30 ? \"rojo\" : ($h < 50 ? \"amarillo\" : \"verde\");\n  $aguaColor := $a < 20 ? \"rojo\" : ($a < 40 ? \"amarillo\" : \"verde\");\n  $alerta := $a < 20 ? \"Nivel de agua crítico\" : ($h < 30 ? \"Humedad baja: riego urgente\" : ($h < 50 ? \"Humedad media: revisar planta\" : \"Sin alertas\"));\n  $reco := $a < 20 ? \"No active la bomba. Primero rellene el depósito de agua.\" : ($h < 30 ? \"Riego urgente recomendado. El suelo está por debajo del nivel mínimo saludable.\" : ($h < 50 ? \"Se recomienda revisar la planta y programar un riego suave.\" : \"Tus plantas están en buen estado. No es necesario regar por ahora.\"));\n  {\n    \"humedad\": $h,\n    \"nivelAgua\": $a,\n    \"temperatura\": $t,\n    \"planta\": payload.planta ? payload.planta : \"Albahaca\",\n    \"maceta\": payload.maceta ? payload.maceta : \"Maceta 1\",\n    \"estado\": $estado,\n    \"estadoDetalle\": $estado = \"Saludable\" ? \"Todo en orden\" : \"Requiere atención\",\n    \"humedadStatus\": $humStatus,\n    \"aguaStatus\": $aguaStatus,\n    \"color\": $color,\n    \"aguaColor\": $aguaColor,\n    \"alerta\": $alerta,\n    \"alertaNivel\": $color = \"verde\" ? 0 : 1,\n    \"necesitaRiego\": $a >= 20 and $h < 50,\n    \"recomendacion\": $reco,\n    \"eficiencia\": $a >= 20 and $h >= 50 ? 98 : 82,\n    \"fecha\": $now()\n  }\n)",
+        "tot": "jsonata"
+      },
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "smartirriga/ui",
+        "tot": "str"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 535,
+    "y": 220,
+    "wires": [
+      [
+        "link_out_datos",
+        "mqtt_out_ui",
+        "debug_normalizado"
+      ]
+    ]
+  },
+  {
+    "id": "link_out_datos",
+    "type": "link out",
+    "z": "flow_entrada",
+    "name": "Enviar a todas las ventanas",
+    "mode": "link",
+    "links": [
+      "link_in_dash",
+      "link_in_plantas",
+      "link_in_riego",
+      "link_in_sensores",
+      "link_in_alertas",
+      "link_in_historial"
+    ],
+    "x": 835,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "mqtt_out_ui",
+    "type": "mqtt out",
+    "z": "flow_entrada",
+    "name": "MQTT OUT - smartirriga/ui",
+    "topic": "smartirriga/ui",
+    "qos": "",
+    "retain": "true",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "mqtt_broker_smartirriga",
+    "x": 855,
+    "y": 240,
+    "wires": []
+  },
+  {
+    "id": "debug_normalizado",
+    "type": "debug",
+    "z": "flow_entrada",
+    "name": "Ver payload normalizado",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 855,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "link_in_dash",
+    "type": "link in",
+    "z": "flow_dash",
+    "name": "Datos desde flujo 01",
+    "links": [
+      "link_out_datos"
+    ],
+    "x": 110,
+    "y": 120,
+    "wires": [
+      [
+        "tpl_dashboard"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_dashboard",
+    "type": "ui_template",
+    "z": "flow_dash",
+    "group": "ui_group_dashboard",
+    "name": "SmartIrriga Dashboard profesional",
+    "order": 1,
+    "width": "24",
+    "height": "0",
+    "format": "\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap\" rel=\"stylesheet\">\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n<style>\n:root{\n  --si-bg:#eef6f2;\n  --si-panel:#ffffff;\n  --si-card:rgba(255,255,255,.86);\n  --si-text:#0f172a;\n  --si-muted:#64748b;\n  --si-green:#16a34a;\n  --si-green-dark:#065f46;\n  --si-green-2:#22c55e;\n  --si-blue:#2563eb;\n  --si-cyan:#0891b2;\n  --si-amber:#f59e0b;\n  --si-red:#dc2626;\n  --si-purple:#7c3aed;\n  --si-shadow:0 18px 42px rgba(15,23,42,.08);\n  --si-shadow-sm:0 10px 24px rgba(15,23,42,.07);\n  --si-radius:26px;\n  --si-radius-sm:18px;\n}\nhtml,body,.nr-dashboard-theme,md-content{\n  font-family:'Inter',sans-serif !important;\n  background:linear-gradient(180deg,#eaf5f1 0%,#f7fbfa 100%) !important;\n  color:var(--si-text) !important;\n}\n.nr-dashboard-theme md-toolbar{\n  background:linear-gradient(90deg,#064e3b 0%,#0f766e 48%,#16a34a 100%) !important;\n  box-shadow:0 8px 24px rgba(15,23,42,.12) !important;\n}\n.nr-dashboard-theme md-toolbar .md-toolbar-tools{\n  font-family:'Inter',sans-serif !important;\n  font-weight:700 !important;\n}\n.nr-dashboard-theme md-sidenav,\n.nr-dashboard-theme md-sidenav md-content{\n  background:#052e2b !important;\n}\n.nr-dashboard-cardcontainer{padding:10px !important;}\n.nr-dashboard-template, md-card, md-card-content{\n  background:transparent !important;\n  box-shadow:none !important;\n}\n.si-app *{box-sizing:border-box;}\n.si-app h1,.si-app h2,.si-app h3,.si-app h4,.si-app p,.si-app small,.si-app b,.si-app strong{\n  background:transparent !important;\n}\n.si-app{\n  width:100%;\n  max-width:1220px;\n  margin:0 auto;\n  padding:8px;\n  font-family:'Inter',sans-serif;\n  color:var(--si-text);\n}\n.si-shell{\n  padding:18px;\n  border-radius:32px;\n  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(248,250,252,.72));\n  border:1px solid rgba(255,255,255,.85);\n  box-shadow:var(--si-shadow);\n  backdrop-filter:blur(12px);\n}\n.si-hero{\n  position:relative;\n  overflow:hidden;\n  border-radius:30px;\n  padding:28px 30px;\n  margin-bottom:18px;\n  color:#fff !important;\n  background:linear-gradient(135deg,#053b31 0%,#0f766e 48%,#22c55e 100%);\n  box-shadow:0 18px 42px rgba(6,95,70,.25);\n}\n.si-hero:before{content:\"\";position:absolute;width:260px;height:260px;border-radius:50%;right:-85px;top:-120px;background:rgba(255,255,255,.10)}\n.si-hero:after{content:\"\";position:absolute;width:125px;height:125px;border-radius:50%;right:105px;top:-45px;background:rgba(255,255,255,.08)}\n.si-hero-row{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}\n.si-hero h1{margin:0 0 8px 0 !important;font-size:40px !important;line-height:1.02 !important;font-weight:900 !important;letter-spacing:-1.2px;color:#fff !important;}\n.si-hero p{margin:0 !important;color:rgba(255,255,255,.88) !important;font-size:16px !important;font-weight:500 !important;}\n.si-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(10px);color:#fff !important;font-weight:800;white-space:nowrap;}\n.si-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-grid-2{display:grid;grid-template-columns:1.18fr .82fr;gap:16px;margin-bottom:16px;}\n.si-card,.si-panel{background:var(--si-card);border:1px solid rgba(255,255,255,.95);border-radius:var(--si-radius);box-shadow:var(--si-shadow-sm);padding:22px;backdrop-filter:blur(14px);}\n.si-card{min-height:152px;transition:.22s ease;}\n.si-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,23,42,.12);}\n.si-card-title{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800;color:#111827;margin-bottom:16px;}\n.si-icon{width:42px;height:42px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;}\n.si-green{background:#dcfce7;color:var(--si-green)}\n.si-blue{background:#dbeafe;color:var(--si-blue)}\n.si-cyan{background:#cffafe;color:var(--si-cyan)}\n.si-amber{background:#fef3c7;color:var(--si-amber)}\n.si-red{background:#fee2e2;color:var(--si-red)}\n.si-purple{background:#ede9fe;color:var(--si-purple)}\n.si-kpi{font-size:46px;font-weight:900;line-height:.96;letter-spacing:-1px;margin:8px 0 10px;color:#0f172a;}\n.si-kpi-text{font-size:26px;font-weight:900;line-height:1.1;margin:8px 0 10px;color:#0f172a;}\n.si-muted{font-size:13px;color:var(--si-muted);margin-top:12px;line-height:1.45;}\n.si-status{font-weight:900;font-size:15px;}\n.si-ok{color:var(--si-green)}\n.si-info{color:var(--si-blue)}\n.si-warning{color:var(--si-amber)}\n.si-danger{color:var(--si-red)}\n.si-banner{border-radius:var(--si-radius);padding:24px;background:linear-gradient(135deg,#0f766e 0%,#16a34a 65%,#22c55e 100%);color:#fff !important;box-shadow:0 18px 42px rgba(15,118,110,.24);min-height:190px;display:flex;flex-direction:column;justify-content:center;}\n.si-banner h3{margin:0 0 10px !important;font-size:28px !important;font-weight:900 !important;color:#fff !important;}\n.si-banner p{margin:0 !important;color:rgba(255,255,255,.94) !important;font-size:16px !important;line-height:1.55;}\n.si-tank-area{display:flex;align-items:center;justify-content:center;gap:28px;min-height:190px;flex-wrap:wrap;}\n.si-tank{width:126px;height:172px;border:4px solid #94a3b8;border-radius:22px 22px 32px 32px;background:#f8fafc;position:relative;overflow:hidden;box-shadow:inset 0 0 22px rgba(15,23,42,.12)}\n.si-water{position:absolute;left:0;bottom:0;width:100%;background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 42%,#0284c7 100%);transition:height .7s ease;}\n.si-water:before{content:\"\";position:absolute;top:-12px;left:-10%;width:120%;height:24px;border-radius:50%;background:rgba(255,255,255,.45)}\n.si-list{display:grid;gap:12px;}\n.si-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:#f1f5f9;color:#0f172a;}\n.si-row strong{font-weight:800;}\n.si-section-title{font-size:22px !important;font-weight:900 !important;margin:0 0 16px !important;color:#0f172a;}\n.si-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}\n.si-flow-item{text-align:center;background:#f8fafc;border:1px solid #eef2f7;border-radius:22px;padding:20px 12px;}\n.si-flow-item i{font-size:34px;color:var(--si-blue);margin-bottom:10px;}\n.si-flow-item b{display:block;font-size:15px;margin-bottom:4px;color:#0f172a;}\n.si-flow-item span{font-size:13px;color:var(--si-muted);}\n.si-plant-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-plant{text-align:center;min-height:210px;}\n.si-plant i{font-size:48px;color:var(--si-green);margin:4px 0 12px;}\n.si-plant h4{font-size:18px;font-weight:900;margin:0 0 4px;color:#0f172a;}\n.si-plant small{display:block;color:var(--si-muted);font-weight:600;margin-bottom:10px;}\n.si-plant .pct{font-size:38px;font-weight:900;line-height:1;color:#0f172a;margin-bottom:10px;}\n.si-badge{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:900;background:#dcfce7;color:#15803d;}\n.si-alert-card{border:1px solid rgba(220,38,38,.20);}\n.si-chart-note{margin-top:0;font-size:13px;color:var(--si-muted)}\n@media(max-width:1100px){.si-grid-4{grid-template-columns:repeat(2,1fr)}.si-grid-3,.si-grid-2{grid-template-columns:1fr}.si-plant-grid{grid-template-columns:repeat(2,1fr)}.si-flow{grid-template-columns:repeat(2,1fr)}}\n@media(max-width:680px){.si-app{padding:4px}.si-shell{padding:12px;border-radius:24px}.si-hero{padding:22px;border-radius:24px}.si-hero h1{font-size:28px !important}.si-grid-4,.si-plant-grid,.si-flow{grid-template-columns:1fr}.si-kpi{font-size:38px}.si-hero-row{align-items:flex-start}.si-row{align-items:flex-start;flex-direction:column}}\n</style>\n\n<div class=\"si-app\">\n  <div class=\"si-shell\">\n    <div class=\"si-hero\">\n      <div class=\"si-hero-row\">\n        <div>\n          <h1>SmartIrriga Home</h1>\n          <p>Panel principal de riego doméstico inteligente para plantas en macetas.</p>\n        </div>\n        <div class=\"si-pill\"><i class=\"fa-solid fa-circle-check\"></i> Datos IoT activos</div>\n      </div>\n    </div>\n\n    <div class=\"si-grid-4\">\n      <div class=\"si-card\">\n        <div class=\"si-card-title\"><div class=\"si-icon si-green\"><i class=\"fa-solid fa-seedling\"></i></div>Humedad del suelo</div>\n        <div class=\"si-kpi\">{{msg.payload.humedad || 0}}%</div>\n        <div ng-class=\"{'si-status si-ok':msg.payload.color==='verde','si-status si-warning':msg.payload.color==='amarillo','si-status si-danger':msg.payload.color==='rojo'}\">{{msg.payload.humedadStatus || 'Esperando'}}</div>\n        <div class=\"si-muted\">Maceta principal: {{msg.payload.maceta || 'Maceta 1'}}</div>\n      </div>\n      <div class=\"si-card\">\n        <div class=\"si-card-title\"><div class=\"si-icon si-blue\"><i class=\"fa-solid fa-droplet\"></i></div>Nivel de agua</div>\n        <div class=\"si-kpi\">{{msg.payload.nivelAgua || 0}}%</div>\n        <div ng-class=\"{'si-status si-ok':msg.payload.aguaColor==='verde','si-status si-warning':msg.payload.aguaColor==='amarillo','si-status si-danger':msg.payload.aguaColor==='rojo'}\">{{msg.payload.aguaStatus || 'Esperando'}}</div>\n        <div class=\"si-muted\">Depósito principal de 120 L</div>\n      </div>\n      <div class=\"si-card\">\n        <div class=\"si-card-title\"><div class=\"si-icon si-cyan\"><i class=\"fa-solid fa-leaf\"></i></div>Estado general</div>\n        <div class=\"si-kpi-text\">{{msg.payload.estado || 'Sin datos'}}</div>\n        <div ng-class=\"{'si-status si-ok':msg.payload.color==='verde','si-status si-warning':msg.payload.color==='amarillo','si-status si-danger':msg.payload.color==='rojo'}\">{{msg.payload.estadoDetalle || 'Esperando lectura'}}</div>\n        <div class=\"si-muted\">Evaluación automática por umbrales</div>\n      </div>\n      <div class=\"si-card si-alert-card\">\n        <div class=\"si-card-title\"><div class=\"si-icon si-red\"><i class=\"fa-solid fa-bell\"></i></div>Alertas</div>\n        <div class=\"si-kpi\">{{msg.payload.alertaNivel || 0}}</div>\n        <div ng-class=\"{'si-status si-ok':msg.payload.color==='verde','si-status si-warning':msg.payload.color==='amarillo','si-status si-danger':msg.payload.color==='rojo'}\">{{msg.payload.alerta || 'Sin alertas'}}</div>\n        <div class=\"si-muted\">Última lectura: {{msg.payload.fecha || '--'}}</div>\n      </div>\n    </div>\n\n    <div class=\"si-grid-2\">\n      <div class=\"si-banner\">\n        <h3><i class=\"fa-solid fa-lightbulb\"></i> Recomendación inteligente</h3>\n        <p>{{msg.payload.recomendacion || 'Esperando datos del sistema.'}}</p>\n      </div>\n      <div class=\"si-card\">\n        <h3 class=\"si-section-title\">Depósito de agua inteligente</h3>\n        <div class=\"si-tank-area\">\n          <div class=\"si-tank\"><div class=\"si-water\" ng-style=\"{'height': (msg.payload.nivelAgua || 0) + '%'}\"></div></div>\n          <div>\n            <div class=\"si-kpi\">{{msg.payload.nivelAgua || 0}}%</div>\n            <div ng-class=\"{'si-status si-ok':msg.payload.aguaColor==='verde','si-status si-warning':msg.payload.aguaColor==='amarillo','si-status si-danger':msg.payload.aguaColor==='rojo'}\">{{msg.payload.aguaStatus || 'Sin datos'}}</div>\n            <div class=\"si-muted\">Capacidad estimada: 120 L</div>\n          </div>\n        </div>\n      </div>\n    </div>\n\n    <div class=\"si-panel\">\n      <h3 class=\"si-section-title\">Flujo de datos IoT</h3>\n      <div class=\"si-flow\">\n        <div class=\"si-flow-item\"><i class=\"fa-solid fa-microchip\"></i><b>Sensores</b><span>Humedad y nivel</span></div>\n        <div class=\"si-flow-item\"><i class=\"fa-solid fa-wifi\"></i><b>ESP32</b><span>WiFi + MQTT</span></div>\n        <div class=\"si-flow-item\"><i class=\"fa-solid fa-diagram-project\"></i><b>Node-RED</b><span>Change + Switch</span></div>\n        <div class=\"si-flow-item\"><i class=\"fa-solid fa-chart-line\"></i><b>Dashboard</b><span>Ventanas separadas</span></div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 420,
+    "y": 120,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "link_in_plantas",
+    "type": "link in",
+    "z": "flow_plantas",
+    "name": "Datos desde flujo 01",
+    "links": [
+      "link_out_datos"
+    ],
+    "x": 110,
+    "y": 120,
+    "wires": [
+      [
+        "tpl_plantas"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_plantas",
+    "type": "ui_template",
+    "z": "flow_plantas",
+    "group": "ui_group_plantas",
+    "name": "SmartIrriga Plantas",
+    "order": 1,
+    "width": "24",
+    "height": "0",
+    "format": "\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap\" rel=\"stylesheet\">\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n<style>\n:root{\n  --si-bg:#eef6f2;\n  --si-panel:#ffffff;\n  --si-card:rgba(255,255,255,.86);\n  --si-text:#0f172a;\n  --si-muted:#64748b;\n  --si-green:#16a34a;\n  --si-green-dark:#065f46;\n  --si-green-2:#22c55e;\n  --si-blue:#2563eb;\n  --si-cyan:#0891b2;\n  --si-amber:#f59e0b;\n  --si-red:#dc2626;\n  --si-purple:#7c3aed;\n  --si-shadow:0 18px 42px rgba(15,23,42,.08);\n  --si-shadow-sm:0 10px 24px rgba(15,23,42,.07);\n  --si-radius:26px;\n  --si-radius-sm:18px;\n}\nhtml,body,.nr-dashboard-theme,md-content{\n  font-family:'Inter',sans-serif !important;\n  background:linear-gradient(180deg,#eaf5f1 0%,#f7fbfa 100%) !important;\n  color:var(--si-text) !important;\n}\n.nr-dashboard-theme md-toolbar{\n  background:linear-gradient(90deg,#064e3b 0%,#0f766e 48%,#16a34a 100%) !important;\n  box-shadow:0 8px 24px rgba(15,23,42,.12) !important;\n}\n.nr-dashboard-theme md-toolbar .md-toolbar-tools{\n  font-family:'Inter',sans-serif !important;\n  font-weight:700 !important;\n}\n.nr-dashboard-theme md-sidenav,\n.nr-dashboard-theme md-sidenav md-content{\n  background:#052e2b !important;\n}\n.nr-dashboard-cardcontainer{padding:10px !important;}\n.nr-dashboard-template, md-card, md-card-content{\n  background:transparent !important;\n  box-shadow:none !important;\n}\n.si-app *{box-sizing:border-box;}\n.si-app h1,.si-app h2,.si-app h3,.si-app h4,.si-app p,.si-app small,.si-app b,.si-app strong{\n  background:transparent !important;\n}\n.si-app{\n  width:100%;\n  max-width:1220px;\n  margin:0 auto;\n  padding:8px;\n  font-family:'Inter',sans-serif;\n  color:var(--si-text);\n}\n.si-shell{\n  padding:18px;\n  border-radius:32px;\n  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(248,250,252,.72));\n  border:1px solid rgba(255,255,255,.85);\n  box-shadow:var(--si-shadow);\n  backdrop-filter:blur(12px);\n}\n.si-hero{\n  position:relative;\n  overflow:hidden;\n  border-radius:30px;\n  padding:28px 30px;\n  margin-bottom:18px;\n  color:#fff !important;\n  background:linear-gradient(135deg,#053b31 0%,#0f766e 48%,#22c55e 100%);\n  box-shadow:0 18px 42px rgba(6,95,70,.25);\n}\n.si-hero:before{content:\"\";position:absolute;width:260px;height:260px;border-radius:50%;right:-85px;top:-120px;background:rgba(255,255,255,.10)}\n.si-hero:after{content:\"\";position:absolute;width:125px;height:125px;border-radius:50%;right:105px;top:-45px;background:rgba(255,255,255,.08)}\n.si-hero-row{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}\n.si-hero h1{margin:0 0 8px 0 !important;font-size:40px !important;line-height:1.02 !important;font-weight:900 !important;letter-spacing:-1.2px;color:#fff !important;}\n.si-hero p{margin:0 !important;color:rgba(255,255,255,.88) !important;font-size:16px !important;font-weight:500 !important;}\n.si-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(10px);color:#fff !important;font-weight:800;white-space:nowrap;}\n.si-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-grid-2{display:grid;grid-template-columns:1.18fr .82fr;gap:16px;margin-bottom:16px;}\n.si-card,.si-panel{background:var(--si-card);border:1px solid rgba(255,255,255,.95);border-radius:var(--si-radius);box-shadow:var(--si-shadow-sm);padding:22px;backdrop-filter:blur(14px);}\n.si-card{min-height:152px;transition:.22s ease;}\n.si-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,23,42,.12);}\n.si-card-title{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800;color:#111827;margin-bottom:16px;}\n.si-icon{width:42px;height:42px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;}\n.si-green{background:#dcfce7;color:var(--si-green)}\n.si-blue{background:#dbeafe;color:var(--si-blue)}\n.si-cyan{background:#cffafe;color:var(--si-cyan)}\n.si-amber{background:#fef3c7;color:var(--si-amber)}\n.si-red{background:#fee2e2;color:var(--si-red)}\n.si-purple{background:#ede9fe;color:var(--si-purple)}\n.si-kpi{font-size:46px;font-weight:900;line-height:.96;letter-spacing:-1px;margin:8px 0 10px;color:#0f172a;}\n.si-kpi-text{font-size:26px;font-weight:900;line-height:1.1;margin:8px 0 10px;color:#0f172a;}\n.si-muted{font-size:13px;color:var(--si-muted);margin-top:12px;line-height:1.45;}\n.si-status{font-weight:900;font-size:15px;}\n.si-ok{color:var(--si-green)}\n.si-info{color:var(--si-blue)}\n.si-warning{color:var(--si-amber)}\n.si-danger{color:var(--si-red)}\n.si-banner{border-radius:var(--si-radius);padding:24px;background:linear-gradient(135deg,#0f766e 0%,#16a34a 65%,#22c55e 100%);color:#fff !important;box-shadow:0 18px 42px rgba(15,118,110,.24);min-height:190px;display:flex;flex-direction:column;justify-content:center;}\n.si-banner h3{margin:0 0 10px !important;font-size:28px !important;font-weight:900 !important;color:#fff !important;}\n.si-banner p{margin:0 !important;color:rgba(255,255,255,.94) !important;font-size:16px !important;line-height:1.55;}\n.si-tank-area{display:flex;align-items:center;justify-content:center;gap:28px;min-height:190px;flex-wrap:wrap;}\n.si-tank{width:126px;height:172px;border:4px solid #94a3b8;border-radius:22px 22px 32px 32px;background:#f8fafc;position:relative;overflow:hidden;box-shadow:inset 0 0 22px rgba(15,23,42,.12)}\n.si-water{position:absolute;left:0;bottom:0;width:100%;background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 42%,#0284c7 100%);transition:height .7s ease;}\n.si-water:before{content:\"\";position:absolute;top:-12px;left:-10%;width:120%;height:24px;border-radius:50%;background:rgba(255,255,255,.45)}\n.si-list{display:grid;gap:12px;}\n.si-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:#f1f5f9;color:#0f172a;}\n.si-row strong{font-weight:800;}\n.si-section-title{font-size:22px !important;font-weight:900 !important;margin:0 0 16px !important;color:#0f172a;}\n.si-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}\n.si-flow-item{text-align:center;background:#f8fafc;border:1px solid #eef2f7;border-radius:22px;padding:20px 12px;}\n.si-flow-item i{font-size:34px;color:var(--si-blue);margin-bottom:10px;}\n.si-flow-item b{display:block;font-size:15px;margin-bottom:4px;color:#0f172a;}\n.si-flow-item span{font-size:13px;color:var(--si-muted);}\n.si-plant-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-plant{text-align:center;min-height:210px;}\n.si-plant i{font-size:48px;color:var(--si-green);margin:4px 0 12px;}\n.si-plant h4{font-size:18px;font-weight:900;margin:0 0 4px;color:#0f172a;}\n.si-plant small{display:block;color:var(--si-muted);font-weight:600;margin-bottom:10px;}\n.si-plant .pct{font-size:38px;font-weight:900;line-height:1;color:#0f172a;margin-bottom:10px;}\n.si-badge{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:900;background:#dcfce7;color:#15803d;}\n.si-alert-card{border:1px solid rgba(220,38,38,.20);}\n.si-chart-note{margin-top:0;font-size:13px;color:var(--si-muted)}\n@media(max-width:1100px){.si-grid-4{grid-template-columns:repeat(2,1fr)}.si-grid-3,.si-grid-2{grid-template-columns:1fr}.si-plant-grid{grid-template-columns:repeat(2,1fr)}.si-flow{grid-template-columns:repeat(2,1fr)}}\n@media(max-width:680px){.si-app{padding:4px}.si-shell{padding:12px;border-radius:24px}.si-hero{padding:22px;border-radius:24px}.si-hero h1{font-size:28px !important}.si-grid-4,.si-plant-grid,.si-flow{grid-template-columns:1fr}.si-kpi{font-size:38px}.si-hero-row{align-items:flex-start}.si-row{align-items:flex-start;flex-direction:column}}\n</style>\n\n<div class=\"si-app\"><div class=\"si-shell\">\n  <div class=\"si-hero\"><div class=\"si-hero-row\"><div><h1>Plantas monitoreadas</h1><p>Vista individual de macetas conectadas al sistema SmartIrriga.</p></div><div class=\"si-pill\"><i class=\"fa-solid fa-seedling\"></i> 5 macetas</div></div></div>\n  <div class=\"si-plant-grid\">\n    <div class=\"si-card si-plant\"><i class=\"fa-solid fa-seedling\"></i><h4>{{msg.payload.planta || 'Albahaca'}}</h4><small>{{msg.payload.maceta || 'Maceta 1'}}</small><div class=\"pct\">{{msg.payload.humedad || 0}}%</div><span class=\"si-badge\">{{msg.payload.estado || 'Sin datos'}}</span></div>\n    <div class=\"si-card si-plant\"><i class=\"fa-solid fa-leaf\"></i><h4>Menta</h4><small>Maceta 2</small><div class=\"pct\">72%</div><span class=\"si-badge\">Saludable</span></div>\n    <div class=\"si-card si-plant\"><i class=\"fa-solid fa-spa\"></i><h4>Romero</h4><small>Maceta 3</small><div class=\"pct\">65%</div><span class=\"si-badge\">Saludable</span></div>\n    <div class=\"si-card si-plant\"><i class=\"fa-solid fa-clover\"></i><h4>Lavanda</h4><small>Maceta 4</small><div class=\"pct\">60%</div><span class=\"si-badge\">Saludable</span></div>\n    <div class=\"si-card si-plant\"><i class=\"fa-solid fa-seedling\"></i><h4>Tomillo</h4><small>Maceta 5</small><div class=\"pct\">70%</div><span class=\"si-badge\">Saludable</span></div>\n  </div>\n  <div class=\"si-panel\">\n    <h3 class=\"si-section-title\">Lectura activa</h3>\n    <div class=\"si-list\">\n      <div class=\"si-row\"><strong>Planta evaluada</strong><span>{{msg.payload.planta || 'Albahaca'}}</span></div>\n      <div class=\"si-row\"><strong>Humedad del suelo</strong><span>{{msg.payload.humedad || 0}}%</span></div>\n      <div class=\"si-row\"><strong>Estado</strong><span>{{msg.payload.estado || 'Sin datos'}}</span></div>\n      <div class=\"si-row\"><strong>Recomendación</strong><span>{{msg.payload.recomendacion || 'Esperando lectura'}}</span></div>\n    </div>\n  </div>\n</div></div>\n",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 420,
+    "y": 120,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "link_in_riego",
+    "type": "link in",
+    "z": "flow_riego",
+    "name": "Datos desde flujo 01",
+    "links": [
+      "link_out_datos"
+    ],
+    "x": 110,
+    "y": 100,
+    "wires": [
+      [
+        "tpl_riego"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_riego",
+    "type": "ui_template",
+    "z": "flow_riego",
+    "group": "ui_group_riego",
+    "name": "SmartIrriga Riego",
+    "order": 1,
+    "width": "24",
+    "height": "0",
+    "format": "\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap\" rel=\"stylesheet\">\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n<style>\n:root{\n  --si-bg:#eef6f2;\n  --si-panel:#ffffff;\n  --si-card:rgba(255,255,255,.86);\n  --si-text:#0f172a;\n  --si-muted:#64748b;\n  --si-green:#16a34a;\n  --si-green-dark:#065f46;\n  --si-green-2:#22c55e;\n  --si-blue:#2563eb;\n  --si-cyan:#0891b2;\n  --si-amber:#f59e0b;\n  --si-red:#dc2626;\n  --si-purple:#7c3aed;\n  --si-shadow:0 18px 42px rgba(15,23,42,.08);\n  --si-shadow-sm:0 10px 24px rgba(15,23,42,.07);\n  --si-radius:26px;\n  --si-radius-sm:18px;\n}\nhtml,body,.nr-dashboard-theme,md-content{\n  font-family:'Inter',sans-serif !important;\n  background:linear-gradient(180deg,#eaf5f1 0%,#f7fbfa 100%) !important;\n  color:var(--si-text) !important;\n}\n.nr-dashboard-theme md-toolbar{\n  background:linear-gradient(90deg,#064e3b 0%,#0f766e 48%,#16a34a 100%) !important;\n  box-shadow:0 8px 24px rgba(15,23,42,.12) !important;\n}\n.nr-dashboard-theme md-toolbar .md-toolbar-tools{\n  font-family:'Inter',sans-serif !important;\n  font-weight:700 !important;\n}\n.nr-dashboard-theme md-sidenav,\n.nr-dashboard-theme md-sidenav md-content{\n  background:#052e2b !important;\n}\n.nr-dashboard-cardcontainer{padding:10px !important;}\n.nr-dashboard-template, md-card, md-card-content{\n  background:transparent !important;\n  box-shadow:none !important;\n}\n.si-app *{box-sizing:border-box;}\n.si-app h1,.si-app h2,.si-app h3,.si-app h4,.si-app p,.si-app small,.si-app b,.si-app strong{\n  background:transparent !important;\n}\n.si-app{\n  width:100%;\n  max-width:1220px;\n  margin:0 auto;\n  padding:8px;\n  font-family:'Inter',sans-serif;\n  color:var(--si-text);\n}\n.si-shell{\n  padding:18px;\n  border-radius:32px;\n  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(248,250,252,.72));\n  border:1px solid rgba(255,255,255,.85);\n  box-shadow:var(--si-shadow);\n  backdrop-filter:blur(12px);\n}\n.si-hero{\n  position:relative;\n  overflow:hidden;\n  border-radius:30px;\n  padding:28px 30px;\n  margin-bottom:18px;\n  color:#fff !important;\n  background:linear-gradient(135deg,#053b31 0%,#0f766e 48%,#22c55e 100%);\n  box-shadow:0 18px 42px rgba(6,95,70,.25);\n}\n.si-hero:before{content:\"\";position:absolute;width:260px;height:260px;border-radius:50%;right:-85px;top:-120px;background:rgba(255,255,255,.10)}\n.si-hero:after{content:\"\";position:absolute;width:125px;height:125px;border-radius:50%;right:105px;top:-45px;background:rgba(255,255,255,.08)}\n.si-hero-row{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}\n.si-hero h1{margin:0 0 8px 0 !important;font-size:40px !important;line-height:1.02 !important;font-weight:900 !important;letter-spacing:-1.2px;color:#fff !important;}\n.si-hero p{margin:0 !important;color:rgba(255,255,255,.88) !important;font-size:16px !important;font-weight:500 !important;}\n.si-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(10px);color:#fff !important;font-weight:800;white-space:nowrap;}\n.si-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-grid-2{display:grid;grid-template-columns:1.18fr .82fr;gap:16px;margin-bottom:16px;}\n.si-card,.si-panel{background:var(--si-card);border:1px solid rgba(255,255,255,.95);border-radius:var(--si-radius);box-shadow:var(--si-shadow-sm);padding:22px;backdrop-filter:blur(14px);}\n.si-card{min-height:152px;transition:.22s ease;}\n.si-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,23,42,.12);}\n.si-card-title{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800;color:#111827;margin-bottom:16px;}\n.si-icon{width:42px;height:42px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;}\n.si-green{background:#dcfce7;color:var(--si-green)}\n.si-blue{background:#dbeafe;color:var(--si-blue)}\n.si-cyan{background:#cffafe;color:var(--si-cyan)}\n.si-amber{background:#fef3c7;color:var(--si-amber)}\n.si-red{background:#fee2e2;color:var(--si-red)}\n.si-purple{background:#ede9fe;color:var(--si-purple)}\n.si-kpi{font-size:46px;font-weight:900;line-height:.96;letter-spacing:-1px;margin:8px 0 10px;color:#0f172a;}\n.si-kpi-text{font-size:26px;font-weight:900;line-height:1.1;margin:8px 0 10px;color:#0f172a;}\n.si-muted{font-size:13px;color:var(--si-muted);margin-top:12px;line-height:1.45;}\n.si-status{font-weight:900;font-size:15px;}\n.si-ok{color:var(--si-green)}\n.si-info{color:var(--si-blue)}\n.si-warning{color:var(--si-amber)}\n.si-danger{color:var(--si-red)}\n.si-banner{border-radius:var(--si-radius);padding:24px;background:linear-gradient(135deg,#0f766e 0%,#16a34a 65%,#22c55e 100%);color:#fff !important;box-shadow:0 18px 42px rgba(15,118,110,.24);min-height:190px;display:flex;flex-direction:column;justify-content:center;}\n.si-banner h3{margin:0 0 10px !important;font-size:28px !important;font-weight:900 !important;color:#fff !important;}\n.si-banner p{margin:0 !important;color:rgba(255,255,255,.94) !important;font-size:16px !important;line-height:1.55;}\n.si-tank-area{display:flex;align-items:center;justify-content:center;gap:28px;min-height:190px;flex-wrap:wrap;}\n.si-tank{width:126px;height:172px;border:4px solid #94a3b8;border-radius:22px 22px 32px 32px;background:#f8fafc;position:relative;overflow:hidden;box-shadow:inset 0 0 22px rgba(15,23,42,.12)}\n.si-water{position:absolute;left:0;bottom:0;width:100%;background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 42%,#0284c7 100%);transition:height .7s ease;}\n.si-water:before{content:\"\";position:absolute;top:-12px;left:-10%;width:120%;height:24px;border-radius:50%;background:rgba(255,255,255,.45)}\n.si-list{display:grid;gap:12px;}\n.si-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:#f1f5f9;color:#0f172a;}\n.si-row strong{font-weight:800;}\n.si-section-title{font-size:22px !important;font-weight:900 !important;margin:0 0 16px !important;color:#0f172a;}\n.si-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}\n.si-flow-item{text-align:center;background:#f8fafc;border:1px solid #eef2f7;border-radius:22px;padding:20px 12px;}\n.si-flow-item i{font-size:34px;color:var(--si-blue);margin-bottom:10px;}\n.si-flow-item b{display:block;font-size:15px;margin-bottom:4px;color:#0f172a;}\n.si-flow-item span{font-size:13px;color:var(--si-muted);}\n.si-plant-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-plant{text-align:center;min-height:210px;}\n.si-plant i{font-size:48px;color:var(--si-green);margin:4px 0 12px;}\n.si-plant h4{font-size:18px;font-weight:900;margin:0 0 4px;color:#0f172a;}\n.si-plant small{display:block;color:var(--si-muted);font-weight:600;margin-bottom:10px;}\n.si-plant .pct{font-size:38px;font-weight:900;line-height:1;color:#0f172a;margin-bottom:10px;}\n.si-badge{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:900;background:#dcfce7;color:#15803d;}\n.si-alert-card{border:1px solid rgba(220,38,38,.20);}\n.si-chart-note{margin-top:0;font-size:13px;color:var(--si-muted)}\n@media(max-width:1100px){.si-grid-4{grid-template-columns:repeat(2,1fr)}.si-grid-3,.si-grid-2{grid-template-columns:1fr}.si-plant-grid{grid-template-columns:repeat(2,1fr)}.si-flow{grid-template-columns:repeat(2,1fr)}}\n@media(max-width:680px){.si-app{padding:4px}.si-shell{padding:12px;border-radius:24px}.si-hero{padding:22px;border-radius:24px}.si-hero h1{font-size:28px !important}.si-grid-4,.si-plant-grid,.si-flow{grid-template-columns:1fr}.si-kpi{font-size:38px}.si-hero-row{align-items:flex-start}.si-row{align-items:flex-start;flex-direction:column}}\n</style>\n\n<div class=\"si-app\"><div class=\"si-shell\">\n  <div class=\"si-hero\"><div class=\"si-hero-row\"><div><h1>Control de riego</h1><p>Supervisión automática y control manual del sistema de riego.</p></div><div class=\"si-pill\"><i class=\"fa-solid fa-faucet-drip\"></i> Sistema de riego</div></div></div>\n  <div class=\"si-grid-3\">\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-green\"><i class=\"fa-solid fa-seedling\"></i></div>Humedad</div><div class=\"si-kpi\">{{msg.payload.humedad || 0}}%</div><div ng-class=\"{'si-status si-ok':msg.payload.color==='verde','si-status si-warning':msg.payload.color==='amarillo','si-status si-danger':msg.payload.color==='rojo'}\">{{msg.payload.humedadStatus || 'Esperando'}}</div></div>\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-blue\"><i class=\"fa-solid fa-droplet\"></i></div>Agua disponible</div><div class=\"si-kpi\">{{msg.payload.nivelAgua || 0}}%</div><div ng-class=\"{'si-status si-ok':msg.payload.aguaColor==='verde','si-status si-warning':msg.payload.aguaColor==='amarillo','si-status si-danger':msg.payload.aguaColor==='rojo'}\">{{msg.payload.aguaStatus || 'Esperando'}}</div></div>\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-amber\"><i class=\"fa-solid fa-power-off\"></i></div>Necesidad de riego</div><div class=\"si-kpi-text\">{{msg.payload.necesitaRiego ? 'Recomendado' : 'No necesario'}}</div><div ng-class=\"{'si-status si-warning':msg.payload.necesitaRiego===true,'si-status si-ok':msg.payload.necesitaRiego!==true}\">{{msg.payload.necesitaRiego ? 'Puede activar riego' : 'Mantener apagado'}}</div></div>\n  </div>\n  <div class=\"si-banner\"><h3><i class=\"fa-solid fa-lightbulb\"></i> Decisión automática</h3><p>{{msg.payload.recomendacion || 'Esperando datos del sistema.'}}</p></div>\n</div></div>\n",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 420,
+    "y": 100,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ui_switch_bomba",
+    "type": "ui_switch",
+    "z": "flow_riego",
+    "name": "Control manual bomba",
+    "label": "Bomba de riego manual",
+    "tooltip": "Activa o apaga la bomba mediante MQTT",
+    "group": "ui_group_riego",
+    "order": 2,
+    "width": "8",
+    "height": "2",
+    "passthru": true,
+    "decouple": "false",
+    "topic": "smartirriga/bomba",
+    "topicType": "str",
+    "style": "",
+    "onvalue": "ON",
+    "onvalueType": "str",
+    "onicon": "fa-power-off",
+    "oncolor": "#16a34a",
+    "offvalue": "OFF",
+    "offvalueType": "str",
+    "officon": "fa-power-off",
+    "offcolor": "#dc2626",
+    "animate": true,
+    "className": "",
+    "x": 180,
+    "y": 230,
+    "wires": [
+      [
+        "mqtt_out_bomba",
+        "debug_bomba"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt_out_bomba",
+    "type": "mqtt out",
+    "z": "flow_riego",
+    "name": "MQTT OUT - smartirriga/bomba",
+    "topic": "smartirriga/bomba",
+    "qos": "",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "mqtt_broker_smartirriga",
+    "x": 500,
+    "y": 220,
+    "wires": []
+  },
+  {
+    "id": "debug_bomba",
+    "type": "debug",
+    "z": "flow_riego",
+    "name": "Ver comando bomba",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 475,
+    "y": 270,
+    "wires": []
+  },
+  {
+    "id": "link_in_sensores",
+    "type": "link in",
+    "z": "flow_sensores",
+    "name": "Datos desde flujo 01",
+    "links": [
+      "link_out_datos"
+    ],
+    "x": 110,
+    "y": 120,
+    "wires": [
+      [
+        "tpl_sensores"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_sensores",
+    "type": "ui_template",
+    "z": "flow_sensores",
+    "group": "ui_group_sensores",
+    "name": "SmartIrriga Sensores",
+    "order": 1,
+    "width": "24",
+    "height": "0",
+    "format": "\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap\" rel=\"stylesheet\">\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n<style>\n:root{\n  --si-bg:#eef6f2;\n  --si-panel:#ffffff;\n  --si-card:rgba(255,255,255,.86);\n  --si-text:#0f172a;\n  --si-muted:#64748b;\n  --si-green:#16a34a;\n  --si-green-dark:#065f46;\n  --si-green-2:#22c55e;\n  --si-blue:#2563eb;\n  --si-cyan:#0891b2;\n  --si-amber:#f59e0b;\n  --si-red:#dc2626;\n  --si-purple:#7c3aed;\n  --si-shadow:0 18px 42px rgba(15,23,42,.08);\n  --si-shadow-sm:0 10px 24px rgba(15,23,42,.07);\n  --si-radius:26px;\n  --si-radius-sm:18px;\n}\nhtml,body,.nr-dashboard-theme,md-content{\n  font-family:'Inter',sans-serif !important;\n  background:linear-gradient(180deg,#eaf5f1 0%,#f7fbfa 100%) !important;\n  color:var(--si-text) !important;\n}\n.nr-dashboard-theme md-toolbar{\n  background:linear-gradient(90deg,#064e3b 0%,#0f766e 48%,#16a34a 100%) !important;\n  box-shadow:0 8px 24px rgba(15,23,42,.12) !important;\n}\n.nr-dashboard-theme md-toolbar .md-toolbar-tools{\n  font-family:'Inter',sans-serif !important;\n  font-weight:700 !important;\n}\n.nr-dashboard-theme md-sidenav,\n.nr-dashboard-theme md-sidenav md-content{\n  background:#052e2b !important;\n}\n.nr-dashboard-cardcontainer{padding:10px !important;}\n.nr-dashboard-template, md-card, md-card-content{\n  background:transparent !important;\n  box-shadow:none !important;\n}\n.si-app *{box-sizing:border-box;}\n.si-app h1,.si-app h2,.si-app h3,.si-app h4,.si-app p,.si-app small,.si-app b,.si-app strong{\n  background:transparent !important;\n}\n.si-app{\n  width:100%;\n  max-width:1220px;\n  margin:0 auto;\n  padding:8px;\n  font-family:'Inter',sans-serif;\n  color:var(--si-text);\n}\n.si-shell{\n  padding:18px;\n  border-radius:32px;\n  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(248,250,252,.72));\n  border:1px solid rgba(255,255,255,.85);\n  box-shadow:var(--si-shadow);\n  backdrop-filter:blur(12px);\n}\n.si-hero{\n  position:relative;\n  overflow:hidden;\n  border-radius:30px;\n  padding:28px 30px;\n  margin-bottom:18px;\n  color:#fff !important;\n  background:linear-gradient(135deg,#053b31 0%,#0f766e 48%,#22c55e 100%);\n  box-shadow:0 18px 42px rgba(6,95,70,.25);\n}\n.si-hero:before{content:\"\";position:absolute;width:260px;height:260px;border-radius:50%;right:-85px;top:-120px;background:rgba(255,255,255,.10)}\n.si-hero:after{content:\"\";position:absolute;width:125px;height:125px;border-radius:50%;right:105px;top:-45px;background:rgba(255,255,255,.08)}\n.si-hero-row{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}\n.si-hero h1{margin:0 0 8px 0 !important;font-size:40px !important;line-height:1.02 !important;font-weight:900 !important;letter-spacing:-1.2px;color:#fff !important;}\n.si-hero p{margin:0 !important;color:rgba(255,255,255,.88) !important;font-size:16px !important;font-weight:500 !important;}\n.si-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(10px);color:#fff !important;font-weight:800;white-space:nowrap;}\n.si-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-grid-2{display:grid;grid-template-columns:1.18fr .82fr;gap:16px;margin-bottom:16px;}\n.si-card,.si-panel{background:var(--si-card);border:1px solid rgba(255,255,255,.95);border-radius:var(--si-radius);box-shadow:var(--si-shadow-sm);padding:22px;backdrop-filter:blur(14px);}\n.si-card{min-height:152px;transition:.22s ease;}\n.si-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,23,42,.12);}\n.si-card-title{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800;color:#111827;margin-bottom:16px;}\n.si-icon{width:42px;height:42px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;}\n.si-green{background:#dcfce7;color:var(--si-green)}\n.si-blue{background:#dbeafe;color:var(--si-blue)}\n.si-cyan{background:#cffafe;color:var(--si-cyan)}\n.si-amber{background:#fef3c7;color:var(--si-amber)}\n.si-red{background:#fee2e2;color:var(--si-red)}\n.si-purple{background:#ede9fe;color:var(--si-purple)}\n.si-kpi{font-size:46px;font-weight:900;line-height:.96;letter-spacing:-1px;margin:8px 0 10px;color:#0f172a;}\n.si-kpi-text{font-size:26px;font-weight:900;line-height:1.1;margin:8px 0 10px;color:#0f172a;}\n.si-muted{font-size:13px;color:var(--si-muted);margin-top:12px;line-height:1.45;}\n.si-status{font-weight:900;font-size:15px;}\n.si-ok{color:var(--si-green)}\n.si-info{color:var(--si-blue)}\n.si-warning{color:var(--si-amber)}\n.si-danger{color:var(--si-red)}\n.si-banner{border-radius:var(--si-radius);padding:24px;background:linear-gradient(135deg,#0f766e 0%,#16a34a 65%,#22c55e 100%);color:#fff !important;box-shadow:0 18px 42px rgba(15,118,110,.24);min-height:190px;display:flex;flex-direction:column;justify-content:center;}\n.si-banner h3{margin:0 0 10px !important;font-size:28px !important;font-weight:900 !important;color:#fff !important;}\n.si-banner p{margin:0 !important;color:rgba(255,255,255,.94) !important;font-size:16px !important;line-height:1.55;}\n.si-tank-area{display:flex;align-items:center;justify-content:center;gap:28px;min-height:190px;flex-wrap:wrap;}\n.si-tank{width:126px;height:172px;border:4px solid #94a3b8;border-radius:22px 22px 32px 32px;background:#f8fafc;position:relative;overflow:hidden;box-shadow:inset 0 0 22px rgba(15,23,42,.12)}\n.si-water{position:absolute;left:0;bottom:0;width:100%;background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 42%,#0284c7 100%);transition:height .7s ease;}\n.si-water:before{content:\"\";position:absolute;top:-12px;left:-10%;width:120%;height:24px;border-radius:50%;background:rgba(255,255,255,.45)}\n.si-list{display:grid;gap:12px;}\n.si-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:#f1f5f9;color:#0f172a;}\n.si-row strong{font-weight:800;}\n.si-section-title{font-size:22px !important;font-weight:900 !important;margin:0 0 16px !important;color:#0f172a;}\n.si-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}\n.si-flow-item{text-align:center;background:#f8fafc;border:1px solid #eef2f7;border-radius:22px;padding:20px 12px;}\n.si-flow-item i{font-size:34px;color:var(--si-blue);margin-bottom:10px;}\n.si-flow-item b{display:block;font-size:15px;margin-bottom:4px;color:#0f172a;}\n.si-flow-item span{font-size:13px;color:var(--si-muted);}\n.si-plant-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-plant{text-align:center;min-height:210px;}\n.si-plant i{font-size:48px;color:var(--si-green);margin:4px 0 12px;}\n.si-plant h4{font-size:18px;font-weight:900;margin:0 0 4px;color:#0f172a;}\n.si-plant small{display:block;color:var(--si-muted);font-weight:600;margin-bottom:10px;}\n.si-plant .pct{font-size:38px;font-weight:900;line-height:1;color:#0f172a;margin-bottom:10px;}\n.si-badge{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:900;background:#dcfce7;color:#15803d;}\n.si-alert-card{border:1px solid rgba(220,38,38,.20);}\n.si-chart-note{margin-top:0;font-size:13px;color:var(--si-muted)}\n@media(max-width:1100px){.si-grid-4{grid-template-columns:repeat(2,1fr)}.si-grid-3,.si-grid-2{grid-template-columns:1fr}.si-plant-grid{grid-template-columns:repeat(2,1fr)}.si-flow{grid-template-columns:repeat(2,1fr)}}\n@media(max-width:680px){.si-app{padding:4px}.si-shell{padding:12px;border-radius:24px}.si-hero{padding:22px;border-radius:24px}.si-hero h1{font-size:28px !important}.si-grid-4,.si-plant-grid,.si-flow{grid-template-columns:1fr}.si-kpi{font-size:38px}.si-hero-row{align-items:flex-start}.si-row{align-items:flex-start;flex-direction:column}}\n</style>\n\n<div class=\"si-app\"><div class=\"si-shell\">\n  <div class=\"si-hero\"><div class=\"si-hero-row\"><div><h1>Sensores IoT</h1><p>Estado técnico de sensores conectados por ESP32/ESP8266 y MQTT.</p></div><div class=\"si-pill\"><i class=\"fa-solid fa-microchip\"></i> 6 sensores activos</div></div></div>\n  <div class=\"si-grid-4\">\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-green\"><i class=\"fa-solid fa-seedling\"></i></div>Sensor humedad</div><div class=\"si-kpi\">{{msg.payload.humedad || 0}}%</div><div class=\"si-status si-ok\">Operativo</div></div>\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-blue\"><i class=\"fa-solid fa-water\"></i></div>Sensor nivel</div><div class=\"si-kpi\">{{msg.payload.nivelAgua || 0}}%</div><div class=\"si-status si-ok\">Operativo</div></div>\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-amber\"><i class=\"fa-solid fa-temperature-half\"></i></div>Temperatura</div><div class=\"si-kpi\">{{msg.payload.temperatura || 24}}°C</div><div class=\"si-status si-info\">Ambiente</div></div>\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-purple\"><i class=\"fa-solid fa-wifi\"></i></div>Comunicación</div><div class=\"si-kpi-text\">MQTT</div><div class=\"si-status si-ok\">Conectado</div></div>\n  </div>\n  <div class=\"si-panel\"><h3 class=\"si-section-title\">Mapa lógico de sensores</h3><div class=\"si-list\">\n    <div class=\"si-row\"><strong>Entrada analógica A0 / GPIO34</strong><span>Humedad del suelo</span></div>\n    <div class=\"si-row\"><strong>Entrada nivel / GPIO35</strong><span>Depósito de agua</span></div>\n    <div class=\"si-row\"><strong>Tópico de entrada</strong><span>smartirriga/data</span></div>\n    <div class=\"si-row\"><strong>Tópico procesado</strong><span>smartirriga/ui</span></div>\n  </div></div>\n</div></div>\n",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 420,
+    "y": 120,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "link_in_alertas",
+    "type": "link in",
+    "z": "flow_alertas",
+    "name": "Datos desde flujo 01",
+    "links": [
+      "link_out_datos"
+    ],
+    "x": 110,
+    "y": 100,
+    "wires": [
+      [
+        "tpl_alertas",
+        "sw_alerta"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_alertas",
+    "type": "ui_template",
+    "z": "flow_alertas",
+    "group": "ui_group_alertas",
+    "name": "SmartIrriga Alertas",
+    "order": 1,
+    "width": "24",
+    "height": "0",
+    "format": "\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap\" rel=\"stylesheet\">\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n<style>\n:root{\n  --si-bg:#eef6f2;\n  --si-panel:#ffffff;\n  --si-card:rgba(255,255,255,.86);\n  --si-text:#0f172a;\n  --si-muted:#64748b;\n  --si-green:#16a34a;\n  --si-green-dark:#065f46;\n  --si-green-2:#22c55e;\n  --si-blue:#2563eb;\n  --si-cyan:#0891b2;\n  --si-amber:#f59e0b;\n  --si-red:#dc2626;\n  --si-purple:#7c3aed;\n  --si-shadow:0 18px 42px rgba(15,23,42,.08);\n  --si-shadow-sm:0 10px 24px rgba(15,23,42,.07);\n  --si-radius:26px;\n  --si-radius-sm:18px;\n}\nhtml,body,.nr-dashboard-theme,md-content{\n  font-family:'Inter',sans-serif !important;\n  background:linear-gradient(180deg,#eaf5f1 0%,#f7fbfa 100%) !important;\n  color:var(--si-text) !important;\n}\n.nr-dashboard-theme md-toolbar{\n  background:linear-gradient(90deg,#064e3b 0%,#0f766e 48%,#16a34a 100%) !important;\n  box-shadow:0 8px 24px rgba(15,23,42,.12) !important;\n}\n.nr-dashboard-theme md-toolbar .md-toolbar-tools{\n  font-family:'Inter',sans-serif !important;\n  font-weight:700 !important;\n}\n.nr-dashboard-theme md-sidenav,\n.nr-dashboard-theme md-sidenav md-content{\n  background:#052e2b !important;\n}\n.nr-dashboard-cardcontainer{padding:10px !important;}\n.nr-dashboard-template, md-card, md-card-content{\n  background:transparent !important;\n  box-shadow:none !important;\n}\n.si-app *{box-sizing:border-box;}\n.si-app h1,.si-app h2,.si-app h3,.si-app h4,.si-app p,.si-app small,.si-app b,.si-app strong{\n  background:transparent !important;\n}\n.si-app{\n  width:100%;\n  max-width:1220px;\n  margin:0 auto;\n  padding:8px;\n  font-family:'Inter',sans-serif;\n  color:var(--si-text);\n}\n.si-shell{\n  padding:18px;\n  border-radius:32px;\n  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(248,250,252,.72));\n  border:1px solid rgba(255,255,255,.85);\n  box-shadow:var(--si-shadow);\n  backdrop-filter:blur(12px);\n}\n.si-hero{\n  position:relative;\n  overflow:hidden;\n  border-radius:30px;\n  padding:28px 30px;\n  margin-bottom:18px;\n  color:#fff !important;\n  background:linear-gradient(135deg,#053b31 0%,#0f766e 48%,#22c55e 100%);\n  box-shadow:0 18px 42px rgba(6,95,70,.25);\n}\n.si-hero:before{content:\"\";position:absolute;width:260px;height:260px;border-radius:50%;right:-85px;top:-120px;background:rgba(255,255,255,.10)}\n.si-hero:after{content:\"\";position:absolute;width:125px;height:125px;border-radius:50%;right:105px;top:-45px;background:rgba(255,255,255,.08)}\n.si-hero-row{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}\n.si-hero h1{margin:0 0 8px 0 !important;font-size:40px !important;line-height:1.02 !important;font-weight:900 !important;letter-spacing:-1.2px;color:#fff !important;}\n.si-hero p{margin:0 !important;color:rgba(255,255,255,.88) !important;font-size:16px !important;font-weight:500 !important;}\n.si-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(10px);color:#fff !important;font-weight:800;white-space:nowrap;}\n.si-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-grid-2{display:grid;grid-template-columns:1.18fr .82fr;gap:16px;margin-bottom:16px;}\n.si-card,.si-panel{background:var(--si-card);border:1px solid rgba(255,255,255,.95);border-radius:var(--si-radius);box-shadow:var(--si-shadow-sm);padding:22px;backdrop-filter:blur(14px);}\n.si-card{min-height:152px;transition:.22s ease;}\n.si-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,23,42,.12);}\n.si-card-title{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800;color:#111827;margin-bottom:16px;}\n.si-icon{width:42px;height:42px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;}\n.si-green{background:#dcfce7;color:var(--si-green)}\n.si-blue{background:#dbeafe;color:var(--si-blue)}\n.si-cyan{background:#cffafe;color:var(--si-cyan)}\n.si-amber{background:#fef3c7;color:var(--si-amber)}\n.si-red{background:#fee2e2;color:var(--si-red)}\n.si-purple{background:#ede9fe;color:var(--si-purple)}\n.si-kpi{font-size:46px;font-weight:900;line-height:.96;letter-spacing:-1px;margin:8px 0 10px;color:#0f172a;}\n.si-kpi-text{font-size:26px;font-weight:900;line-height:1.1;margin:8px 0 10px;color:#0f172a;}\n.si-muted{font-size:13px;color:var(--si-muted);margin-top:12px;line-height:1.45;}\n.si-status{font-weight:900;font-size:15px;}\n.si-ok{color:var(--si-green)}\n.si-info{color:var(--si-blue)}\n.si-warning{color:var(--si-amber)}\n.si-danger{color:var(--si-red)}\n.si-banner{border-radius:var(--si-radius);padding:24px;background:linear-gradient(135deg,#0f766e 0%,#16a34a 65%,#22c55e 100%);color:#fff !important;box-shadow:0 18px 42px rgba(15,118,110,.24);min-height:190px;display:flex;flex-direction:column;justify-content:center;}\n.si-banner h3{margin:0 0 10px !important;font-size:28px !important;font-weight:900 !important;color:#fff !important;}\n.si-banner p{margin:0 !important;color:rgba(255,255,255,.94) !important;font-size:16px !important;line-height:1.55;}\n.si-tank-area{display:flex;align-items:center;justify-content:center;gap:28px;min-height:190px;flex-wrap:wrap;}\n.si-tank{width:126px;height:172px;border:4px solid #94a3b8;border-radius:22px 22px 32px 32px;background:#f8fafc;position:relative;overflow:hidden;box-shadow:inset 0 0 22px rgba(15,23,42,.12)}\n.si-water{position:absolute;left:0;bottom:0;width:100%;background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 42%,#0284c7 100%);transition:height .7s ease;}\n.si-water:before{content:\"\";position:absolute;top:-12px;left:-10%;width:120%;height:24px;border-radius:50%;background:rgba(255,255,255,.45)}\n.si-list{display:grid;gap:12px;}\n.si-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:#f1f5f9;color:#0f172a;}\n.si-row strong{font-weight:800;}\n.si-section-title{font-size:22px !important;font-weight:900 !important;margin:0 0 16px !important;color:#0f172a;}\n.si-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}\n.si-flow-item{text-align:center;background:#f8fafc;border:1px solid #eef2f7;border-radius:22px;padding:20px 12px;}\n.si-flow-item i{font-size:34px;color:var(--si-blue);margin-bottom:10px;}\n.si-flow-item b{display:block;font-size:15px;margin-bottom:4px;color:#0f172a;}\n.si-flow-item span{font-size:13px;color:var(--si-muted);}\n.si-plant-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-plant{text-align:center;min-height:210px;}\n.si-plant i{font-size:48px;color:var(--si-green);margin:4px 0 12px;}\n.si-plant h4{font-size:18px;font-weight:900;margin:0 0 4px;color:#0f172a;}\n.si-plant small{display:block;color:var(--si-muted);font-weight:600;margin-bottom:10px;}\n.si-plant .pct{font-size:38px;font-weight:900;line-height:1;color:#0f172a;margin-bottom:10px;}\n.si-badge{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:900;background:#dcfce7;color:#15803d;}\n.si-alert-card{border:1px solid rgba(220,38,38,.20);}\n.si-chart-note{margin-top:0;font-size:13px;color:var(--si-muted)}\n@media(max-width:1100px){.si-grid-4{grid-template-columns:repeat(2,1fr)}.si-grid-3,.si-grid-2{grid-template-columns:1fr}.si-plant-grid{grid-template-columns:repeat(2,1fr)}.si-flow{grid-template-columns:repeat(2,1fr)}}\n@media(max-width:680px){.si-app{padding:4px}.si-shell{padding:12px;border-radius:24px}.si-hero{padding:22px;border-radius:24px}.si-hero h1{font-size:28px !important}.si-grid-4,.si-plant-grid,.si-flow{grid-template-columns:1fr}.si-kpi{font-size:38px}.si-hero-row{align-items:flex-start}.si-row{align-items:flex-start;flex-direction:column}}\n</style>\n\n<div class=\"si-app\"><div class=\"si-shell\">\n  <div class=\"si-hero\"><div class=\"si-hero-row\"><div><h1>Alertas de riego</h1><p>Centro de advertencias visuales para humedad baja y depósito crítico.</p></div><div class=\"si-pill\"><i class=\"fa-solid fa-bell\"></i> {{msg.payload.alertaNivel || 0}} alerta(s)</div></div></div>\n  <div class=\"si-grid-3\">\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-red\"><i class=\"fa-solid fa-triangle-exclamation\"></i></div>Estado de alerta</div><div class=\"si-kpi-text\">{{msg.payload.alertaNivel > 0 ? 'Alerta activa' : 'Sin alertas'}}</div><div ng-class=\"{'si-status si-ok':msg.payload.color==='verde','si-status si-warning':msg.payload.color==='amarillo','si-status si-danger':msg.payload.color==='rojo'}\">{{msg.payload.alerta || 'Sin alertas'}}</div></div>\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-green\"><i class=\"fa-solid fa-seedling\"></i></div>Humedad</div><div class=\"si-kpi\">{{msg.payload.humedad || 0}}%</div><div ng-class=\"{'si-status si-ok':msg.payload.color==='verde','si-status si-warning':msg.payload.color==='amarillo','si-status si-danger':msg.payload.color==='rojo'}\">{{msg.payload.humedadStatus || 'Esperando'}}</div></div>\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-blue\"><i class=\"fa-solid fa-droplet\"></i></div>Nivel de agua</div><div class=\"si-kpi\">{{msg.payload.nivelAgua || 0}}%</div><div ng-class=\"{'si-status si-ok':msg.payload.aguaColor==='verde','si-status si-warning':msg.payload.aguaColor==='amarillo','si-status si-danger':msg.payload.aguaColor==='rojo'}\">{{msg.payload.aguaStatus || 'Esperando'}}</div></div>\n  </div>\n  <div class=\"si-panel\"><h3 class=\"si-section-title\">Acciones recomendadas</h3><div class=\"si-list\">\n    <div class=\"si-row\"><strong>Recomendación</strong><span>{{msg.payload.recomendacion || 'Esperando datos'}}</span></div>\n    <div class=\"si-row\"><strong>Última actualización</strong><span>{{msg.payload.fecha || '--'}}</span></div>\n  </div></div>\n</div></div>\n",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 420,
+    "y": 100,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "sw_alerta",
+    "type": "switch",
+    "z": "flow_alertas",
+    "name": "SWITCH - ¿Hay alerta?",
+    "property": "payload.alertaNivel",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "0",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 415,
+    "y": 180,
+    "wires": [
+      [
+        "toast_alerta"
+      ]
+    ]
+  },
+  {
+    "id": "toast_alerta",
+    "type": "ui_toast",
+    "z": "flow_alertas",
+    "position": "top right",
+    "displayTime": "5",
+    "highlight": "#dc2626",
+    "sendall": true,
+    "outputs": 0,
+    "ok": "OK",
+    "cancel": "",
+    "raw": false,
+    "className": "",
+    "topic": "SmartIrriga",
+    "name": "Notificación de alerta",
+    "x": 690,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "link_in_historial",
+    "type": "link in",
+    "z": "flow_historial",
+    "name": "Datos desde flujo 01",
+    "links": [
+      "link_out_datos"
+    ],
+    "x": 110,
+    "y": 100,
+    "wires": [
+      [
+        "tpl_historial",
+        "chg_chart_humedad",
+        "chg_chart_agua"
+      ]
+    ]
+  },
+  {
+    "id": "tpl_historial",
+    "type": "ui_template",
+    "z": "flow_historial",
+    "group": "ui_group_historial",
+    "name": "SmartIrriga Historial resumen",
+    "order": 1,
+    "width": "24",
+    "height": "0",
+    "format": "\n<link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap\" rel=\"stylesheet\">\n<link rel=\"stylesheet\" href=\"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css\">\n<style>\n:root{\n  --si-bg:#eef6f2;\n  --si-panel:#ffffff;\n  --si-card:rgba(255,255,255,.86);\n  --si-text:#0f172a;\n  --si-muted:#64748b;\n  --si-green:#16a34a;\n  --si-green-dark:#065f46;\n  --si-green-2:#22c55e;\n  --si-blue:#2563eb;\n  --si-cyan:#0891b2;\n  --si-amber:#f59e0b;\n  --si-red:#dc2626;\n  --si-purple:#7c3aed;\n  --si-shadow:0 18px 42px rgba(15,23,42,.08);\n  --si-shadow-sm:0 10px 24px rgba(15,23,42,.07);\n  --si-radius:26px;\n  --si-radius-sm:18px;\n}\nhtml,body,.nr-dashboard-theme,md-content{\n  font-family:'Inter',sans-serif !important;\n  background:linear-gradient(180deg,#eaf5f1 0%,#f7fbfa 100%) !important;\n  color:var(--si-text) !important;\n}\n.nr-dashboard-theme md-toolbar{\n  background:linear-gradient(90deg,#064e3b 0%,#0f766e 48%,#16a34a 100%) !important;\n  box-shadow:0 8px 24px rgba(15,23,42,.12) !important;\n}\n.nr-dashboard-theme md-toolbar .md-toolbar-tools{\n  font-family:'Inter',sans-serif !important;\n  font-weight:700 !important;\n}\n.nr-dashboard-theme md-sidenav,\n.nr-dashboard-theme md-sidenav md-content{\n  background:#052e2b !important;\n}\n.nr-dashboard-cardcontainer{padding:10px !important;}\n.nr-dashboard-template, md-card, md-card-content{\n  background:transparent !important;\n  box-shadow:none !important;\n}\n.si-app *{box-sizing:border-box;}\n.si-app h1,.si-app h2,.si-app h3,.si-app h4,.si-app p,.si-app small,.si-app b,.si-app strong{\n  background:transparent !important;\n}\n.si-app{\n  width:100%;\n  max-width:1220px;\n  margin:0 auto;\n  padding:8px;\n  font-family:'Inter',sans-serif;\n  color:var(--si-text);\n}\n.si-shell{\n  padding:18px;\n  border-radius:32px;\n  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(248,250,252,.72));\n  border:1px solid rgba(255,255,255,.85);\n  box-shadow:var(--si-shadow);\n  backdrop-filter:blur(12px);\n}\n.si-hero{\n  position:relative;\n  overflow:hidden;\n  border-radius:30px;\n  padding:28px 30px;\n  margin-bottom:18px;\n  color:#fff !important;\n  background:linear-gradient(135deg,#053b31 0%,#0f766e 48%,#22c55e 100%);\n  box-shadow:0 18px 42px rgba(6,95,70,.25);\n}\n.si-hero:before{content:\"\";position:absolute;width:260px;height:260px;border-radius:50%;right:-85px;top:-120px;background:rgba(255,255,255,.10)}\n.si-hero:after{content:\"\";position:absolute;width:125px;height:125px;border-radius:50%;right:105px;top:-45px;background:rgba(255,255,255,.08)}\n.si-hero-row{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;}\n.si-hero h1{margin:0 0 8px 0 !important;font-size:40px !important;line-height:1.02 !important;font-weight:900 !important;letter-spacing:-1.2px;color:#fff !important;}\n.si-hero p{margin:0 !important;color:rgba(255,255,255,.88) !important;font-size:16px !important;font-weight:500 !important;}\n.si-pill{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(10px);color:#fff !important;font-weight:800;white-space:nowrap;}\n.si-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-grid-2{display:grid;grid-template-columns:1.18fr .82fr;gap:16px;margin-bottom:16px;}\n.si-card,.si-panel{background:var(--si-card);border:1px solid rgba(255,255,255,.95);border-radius:var(--si-radius);box-shadow:var(--si-shadow-sm);padding:22px;backdrop-filter:blur(14px);}\n.si-card{min-height:152px;transition:.22s ease;}\n.si-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,23,42,.12);}\n.si-card-title{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:800;color:#111827;margin-bottom:16px;}\n.si-icon{width:42px;height:42px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:0 0 auto;}\n.si-green{background:#dcfce7;color:var(--si-green)}\n.si-blue{background:#dbeafe;color:var(--si-blue)}\n.si-cyan{background:#cffafe;color:var(--si-cyan)}\n.si-amber{background:#fef3c7;color:var(--si-amber)}\n.si-red{background:#fee2e2;color:var(--si-red)}\n.si-purple{background:#ede9fe;color:var(--si-purple)}\n.si-kpi{font-size:46px;font-weight:900;line-height:.96;letter-spacing:-1px;margin:8px 0 10px;color:#0f172a;}\n.si-kpi-text{font-size:26px;font-weight:900;line-height:1.1;margin:8px 0 10px;color:#0f172a;}\n.si-muted{font-size:13px;color:var(--si-muted);margin-top:12px;line-height:1.45;}\n.si-status{font-weight:900;font-size:15px;}\n.si-ok{color:var(--si-green)}\n.si-info{color:var(--si-blue)}\n.si-warning{color:var(--si-amber)}\n.si-danger{color:var(--si-red)}\n.si-banner{border-radius:var(--si-radius);padding:24px;background:linear-gradient(135deg,#0f766e 0%,#16a34a 65%,#22c55e 100%);color:#fff !important;box-shadow:0 18px 42px rgba(15,118,110,.24);min-height:190px;display:flex;flex-direction:column;justify-content:center;}\n.si-banner h3{margin:0 0 10px !important;font-size:28px !important;font-weight:900 !important;color:#fff !important;}\n.si-banner p{margin:0 !important;color:rgba(255,255,255,.94) !important;font-size:16px !important;line-height:1.55;}\n.si-tank-area{display:flex;align-items:center;justify-content:center;gap:28px;min-height:190px;flex-wrap:wrap;}\n.si-tank{width:126px;height:172px;border:4px solid #94a3b8;border-radius:22px 22px 32px 32px;background:#f8fafc;position:relative;overflow:hidden;box-shadow:inset 0 0 22px rgba(15,23,42,.12)}\n.si-water{position:absolute;left:0;bottom:0;width:100%;background:linear-gradient(180deg,#7dd3fc 0%,#38bdf8 42%,#0284c7 100%);transition:height .7s ease;}\n.si-water:before{content:\"\";position:absolute;top:-12px;left:-10%;width:120%;height:24px;border-radius:50%;background:rgba(255,255,255,.45)}\n.si-list{display:grid;gap:12px;}\n.si-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;background:#f1f5f9;color:#0f172a;}\n.si-row strong{font-weight:800;}\n.si-section-title{font-size:22px !important;font-weight:900 !important;margin:0 0 16px !important;color:#0f172a;}\n.si-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}\n.si-flow-item{text-align:center;background:#f8fafc;border:1px solid #eef2f7;border-radius:22px;padding:20px 12px;}\n.si-flow-item i{font-size:34px;color:var(--si-blue);margin-bottom:10px;}\n.si-flow-item b{display:block;font-size:15px;margin-bottom:4px;color:#0f172a;}\n.si-flow-item span{font-size:13px;color:var(--si-muted);}\n.si-plant-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:16px;}\n.si-plant{text-align:center;min-height:210px;}\n.si-plant i{font-size:48px;color:var(--si-green);margin:4px 0 12px;}\n.si-plant h4{font-size:18px;font-weight:900;margin:0 0 4px;color:#0f172a;}\n.si-plant small{display:block;color:var(--si-muted);font-weight:600;margin-bottom:10px;}\n.si-plant .pct{font-size:38px;font-weight:900;line-height:1;color:#0f172a;margin-bottom:10px;}\n.si-badge{display:inline-flex;align-items:center;justify-content:center;padding:7px 12px;border-radius:999px;font-size:12px;font-weight:900;background:#dcfce7;color:#15803d;}\n.si-alert-card{border:1px solid rgba(220,38,38,.20);}\n.si-chart-note{margin-top:0;font-size:13px;color:var(--si-muted)}\n@media(max-width:1100px){.si-grid-4{grid-template-columns:repeat(2,1fr)}.si-grid-3,.si-grid-2{grid-template-columns:1fr}.si-plant-grid{grid-template-columns:repeat(2,1fr)}.si-flow{grid-template-columns:repeat(2,1fr)}}\n@media(max-width:680px){.si-app{padding:4px}.si-shell{padding:12px;border-radius:24px}.si-hero{padding:22px;border-radius:24px}.si-hero h1{font-size:28px !important}.si-grid-4,.si-plant-grid,.si-flow{grid-template-columns:1fr}.si-kpi{font-size:38px}.si-hero-row{align-items:flex-start}.si-row{align-items:flex-start;flex-direction:column}}\n</style>\n\n<div class=\"si-app\"><div class=\"si-shell\">\n  <div class=\"si-hero\"><div class=\"si-hero-row\"><div><h1>Historial de mediciones</h1><p>Resumen en tiempo real para humedad del suelo y nivel del depósito.</p></div><div class=\"si-pill\"><i class=\"fa-solid fa-chart-line\"></i> Tiempo real</div></div></div>\n  <div class=\"si-grid-3\">\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-green\"><i class=\"fa-solid fa-seedling\"></i></div>Última humedad</div><div class=\"si-kpi\">{{msg.payload.humedad || 0}}%</div><div ng-class=\"{'si-status si-ok':msg.payload.color==='verde','si-status si-warning':msg.payload.color==='amarillo','si-status si-danger':msg.payload.color==='rojo'}\">{{msg.payload.humedadStatus || 'Esperando'}}</div></div>\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-blue\"><i class=\"fa-solid fa-droplet\"></i></div>Último nivel</div><div class=\"si-kpi\">{{msg.payload.nivelAgua || 0}}%</div><div ng-class=\"{'si-status si-ok':msg.payload.aguaColor==='verde','si-status si-warning':msg.payload.aguaColor==='amarillo','si-status si-danger':msg.payload.aguaColor==='rojo'}\">{{msg.payload.aguaStatus || 'Esperando'}}</div></div>\n    <div class=\"si-card\"><div class=\"si-card-title\"><div class=\"si-icon si-amber\"><i class=\"fa-solid fa-clock\"></i></div>Fecha</div><div class=\"si-kpi-text\">{{msg.payload.fecha || '--'}}</div><div class=\"si-status si-ok\">Actualizado</div></div>\n  </div>\n  <p class=\"si-chart-note\">Las gráficas inferiores se generan con nodos nativos <b>ui_chart</b>, manteniendo el flujo sin nodos function.</p>\n</div></div>\n",
+    "storeOutMessages": true,
+    "fwdInMessages": true,
+    "resendOnRefresh": true,
+    "templateScope": "local",
+    "className": "",
+    "x": 430,
+    "y": 80,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "chg_chart_humedad",
+    "type": "change",
+    "z": "flow_historial",
+    "name": "CHANGE - Humedad para gráfica",
+    "rules": [
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "Humedad del suelo (%)",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.humedad",
+        "tot": "msg"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 435,
+    "y": 150,
+    "wires": [
+      [
+        "chart_humedad"
+      ]
+    ]
+  },
+  {
+    "id": "chg_chart_agua",
+    "type": "change",
+    "z": "flow_historial",
+    "name": "CHANGE - Agua para gráfica",
+    "rules": [
+      {
+        "t": "set",
+        "p": "topic",
+        "pt": "msg",
+        "to": "Nivel de agua (%)",
+        "tot": "str"
+      },
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "payload.nivelAgua",
+        "tot": "msg"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 425,
+    "y": 220,
+    "wires": [
+      [
+        "chart_agua"
+      ]
+    ]
+  },
+  {
+    "type": "ui_chart",
+    "z": "flow_historial",
+    "order": 1,
+    "width": "12",
+    "height": "8",
+    "chartType": "line",
+    "legend": "false",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Esperando datos...",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "100",
+    "removeOlder": "1",
+    "removeOlderPoints": "60",
+    "removeOlderUnit": "3600",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#16a34a",
+      "#2563eb",
+      "#f59e0b",
+      "#dc2626",
+      "#7c3aed",
+      "#0ea5e9",
+      "#64748b",
+      "#22c55e",
+      "#14b8a6"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "id": "chart_humedad",
+    "name": "Gráfica humedad",
+    "label": "Tendencia de humedad del suelo (%)",
+    "group": "ui_group_hist_hum",
+    "x": 730,
+    "y": 150,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "type": "ui_chart",
+    "z": "flow_historial",
+    "order": 1,
+    "width": "12",
+    "height": "8",
+    "chartType": "line",
+    "legend": "false",
+    "xformat": "HH:mm:ss",
+    "interpolate": "linear",
+    "nodata": "Esperando datos...",
+    "dot": false,
+    "ymin": "0",
+    "ymax": "100",
+    "removeOlder": "1",
+    "removeOlderPoints": "60",
+    "removeOlderUnit": "3600",
+    "cutout": 0,
+    "useOneColor": false,
+    "useUTC": false,
+    "colors": [
+      "#2563eb",
+      "#16a34a",
+      "#f59e0b",
+      "#dc2626",
+      "#7c3aed",
+      "#0ea5e9",
+      "#64748b",
+      "#22c55e",
+      "#14b8a6"
+    ],
+    "outputs": 1,
+    "useDifferentColor": false,
+    "className": "",
+    "id": "chart_agua",
+    "name": "Gráfica nivel de agua",
+    "label": "Tendencia del nivel de agua (%)",
+    "group": "ui_group_hist_agua",
+    "x": 730,
+    "y": 220,
+    "wires": [
+      []
+    ]
+  }
+]
